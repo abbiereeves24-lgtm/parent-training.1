@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Training Hub — ABA Skills for Families</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --sage: #5C7A5E;
+    --sage-light: #8AAD8C;
+    --sage-dark: #3D5440;
+    --terracotta: #C4704F;
+    --terracotta-light: #E8A882;
+    --sand: #D4BFA0;
+    --sand-light: #EDE0CC;
+    --ink: #1E2820;
+    --ink-soft: #3A4A3C;
+    --muted: #7A8A7C;
+    --shadow: rgba(30,40,32,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--sage-dark);
+    color: var(--cream);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.2);
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    letter-spacing: -.01em;
+  }
+  .logo span { color: var(--terracotta-light); }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .progress-badge {
+    background: rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: .3rem .8rem;
+    font-size: .8rem;
+    font-weight: 500;
+  }
+  .progress-badge strong { color: var(--terracotta-light); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 60%, var(--sage-light) 100%);
+    color: white;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em { color: var(--terracotta-light); font-style: italic; }
+  .hero p {
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+    opacity: .88;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .stat { text-align: center; }
+  .stat-number { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--terracotta-light); }
+  .stat-label { font-size: .78rem; opacity: .7; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 16px var(--shadow);
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .section-card:hover { box-shadow: 0 6px 28px var(--shadow); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .section-card.open .section-header {
+    border-bottom-color: var(--sand-light);
+  }
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .section-meta { flex: 1; }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  .section-subtitle { font-size: .82rem; color: var(--muted); margin-top: .1rem; }
+  .section-progress-wrap { display: flex; align-items: center; gap: .75rem; }
+  .section-progress-bar {
+    width: 100px;
+    height: 6px;
+    background: var(--sand-light);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .section-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--sage);
+    transition: width .4s ease;
+  }
+  .section-progress-text { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+  .chevron {
+    color: var(--muted);
+    font-size: .8rem;
+    transition: transform .25s;
+  }
+  .section-card.open .chevron { transform: rotate(180deg); }
+
+  /* ── MODULE LIST ── */
+  .module-list { display: none; padding: .5rem 1.5rem 1.25rem; }
+  .section-card.open .module-list { display: block; }
+
+  .module-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--sand-light);
+    cursor: pointer;
+    transition: background .15s;
+    border-radius: 8px;
+  }
+  .module-item:last-child { border-bottom: none; }
+  .module-item:hover { background: var(--cream); padding-left: .5rem; padding-right: .5rem; margin: 0 -.5rem; }
+
+  .module-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--sand);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: .1rem;
+    transition: all .2s;
+  }
+  .module-item.done .module-checkbox {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+  }
+  .module-item.done .module-checkbox::after { content: '✓'; font-size: .75rem; font-weight: 700; }
+
+  .module-info { flex: 1; }
+  .module-name {
+    font-weight: 500;
+    font-size: .95rem;
+    color: var(--ink);
+    transition: color .2s;
+  }
+  .module-item.done .module-name { color: var(--muted); text-decoration: line-through; }
+  .module-desc { font-size: .82rem; color: var(--muted); margin-top: .15rem; }
+  .module-tag {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 99px;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    margin-top: .35rem;
+  }
+  .tag-discussion { background: #EBF3EB; color: var(--sage-dark); }
+  .tag-roleplay { background: #FDF0E8; color: #A0522D; }
+  .tag-practice { background: #E8F0FD; color: #2D5AA0; }
+  .tag-video { background: #FDE8F3; color: #A02D6A; }
+  .tag-handout { background: #F0E8FD; color: #5A2DA0; }
+
+  .module-duration {
+    font-size: .75rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: .2rem;
+  }
+
+  /* ── NOTES AREA ── */
+  .notes-toggle {
+    background: none;
+    border: 1px dashed var(--sand);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: .8rem;
+    padding: .4rem .8rem;
+    cursor: pointer;
+    margin-top: .35rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .notes-toggle:hover { border-color: var(--sage-light); color: var(--sage); }
+  .notes-area {
+    display: none;
+    width: 100%;
+    margin-top: .5rem;
+    padding: .6rem .8rem;
+    border: 1px solid var(--sand-light);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    color: var(--ink);
+    background: var(--cream);
+    resize: vertical;
+    min-height: 70px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .notes-area:focus { border-color: var(--sage-light); }
+
+  /* ── OVERALL PROGRESS ── */
+  .overall-progress {
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 16px var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .overall-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--ink); }
+  .overall-subtitle { font-size: .82rem; color: var(--muted); }
+  .overall-bar-wrap { flex: 1; min-width: 160px; }
+  .overall-bar {
+    height: 10px;
+    background: var(--sand-light);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: .5rem;
+  }
+  .overall-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sage) 0%, var(--sage-light) 100%);
+    border-radius: 99px;
+    transition: width .5s ease;
+  }
+  .overall-pct {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--sage);
+    line-height: 1;
+  }
+
+  /* ── PRINT / EXPORT ── */
+  .actions {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .btn {
+    padding: .55rem 1.2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--sage); color: white; }
+  .btn-primary:hover { background: var(--sage-dark); }
+  .btn-outline { background: none; border: 1.5px solid var(--sand); color: var(--ink-soft); }
+  .btn-outline:hover { border-color: var(--sage-light); color: var(--sage); }
+
+  /* ── COMPLETION BANNER ── */
+  .completion-banner {
+    display: none;
+    background: linear-gradient(135deg, var(--sage-dark), var(--sage));
+    color: white;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: popIn .4s ease;
+  }
+  @keyframes popIn { from { transform: scale(.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .completion-banner h2 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: .5rem; }
+  .completion-banner p { opacity: .85; font-size: .9rem; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px) {
+    .section-progress-wrap { display: none; }
+    .overall-progress { flex-direction: column; gap: 1rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    header, .actions, .hero { display: none; }
+    .section-card { box-shadow: none; border: 1px solid #ccc; }
+    .module-list { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Parent Training <span>Hub</span></div>
+  <div class="header-right">
+    <div class="progress-badge">Progress: <strong id="header-pct">0%</strong></div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>ABA Parent Training<br><em>Curriculum</em></h1>
+  <p>A structured, module-by-module guide for BCBAs to deliver high-quality parent training. Check off modules as you complete them with each family.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-number" id="stat-modules">0</div><div class="stat-label">Modules Complete</div></div>
+    <div class="stat"><div class="stat-number" id="stat-total">—</div><div class="stat-label">Total Modules</div></div>
+    <div class="stat"><div class="stat-number" id="stat-sections">0</div><div class="stat-label">Sections Complete</div></div>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="completion-banner" id="completion-banner">
+    <h2>🎉 Training Complete!</h2>
+    <p>All modules have been completed. Excellent work supporting this family's ABA journey!</p>
+  </div>
+
+  <div class="overall-progress">
+    <div>
+      <div class="overall-title">Overall Progress</div>
+      <div class="overall-subtitle">Across all training sections</div>
+    </div>
+    <div class="overall-bar-wrap">
+      <div class="overall-bar"><div class="overall-bar-fill" id="overall-fill" style="width:0%"></div></div>
+    </div>
+    <div class="overall-pct" id="overall-pct">0%</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="window.print()">🖨 Print Summary</button>
+    <button class="btn btn-outline" onclick="resetAll()">↺ Reset Progress</button>
+    <button class="btn btn-outline" onclick="expandAll()">⊞ Expand All</button>
+    <button class="btn btn-outline" onclick="collapseAll()">⊟ Collapse All</button>
+  </div>
+
+  <div id="sections-container"></div>
+
+</div>
+
+<script>
+const CURRICULUM = [
+  {
+    id: "foundations",
+    icon: "🌱",
+    color: "#EBF3EB",
+    iconColor: "#5C7A5E",
+    title: "ABA Foundations",
+    subtitle: "Core concepts every parent needs to understand",
+    modules: [
+      { id: "aba-overview", name: "What is ABA?", desc: "Overview of Applied Behavior Analysis, its evidence base, and how it helps your child.", tag: "discussion", duration: "20 min" },
+      { id: "abc-model", name: "ABC Model: Antecedent, Behavior, Consequence", desc: "Understanding the three-term contingency and how it shapes behavior.", tag: "discussion", duration: "25 min" },
+      { id: "reinforcement", name: "Positive Reinforcement Basics", desc: "How reinforcement works, identifying reinforcers, and using them effectively.", tag: "roleplay", duration: "30 min" },
+      { id: "extinction", name: "Extinction and Planned Ignoring", desc: "What extinction means, extinction bursts, and when to use planned ignoring.", tag: "discussion", duration: "20 min" },
+      { id: "shaping", name: "Shaping & Chaining", desc: "Breaking skills into steps, reinforcing approximations, and building behavior chains.", tag: "practice", duration: "25 min" },
+    ]
+  },
+  {
+    id: "communication",
+    icon: "💬",
+    color: "#FDF0E8",
+    iconColor: "#C4704F",
+    title: "Communication & Language",
+    subtitle: "Building functional communication skills",
+    modules: [
+      { id: "functional-comm", name: "Functional Communication Training (FCT)", desc: "Teaching replacement behaviors for communicating needs appropriately.", tag: "practice", duration: "35 min" },
+      { id: "mand-training", name: "Mand Training", desc: "Teaching your child to request preferred items and activities.", tag: "roleplay", duration: "30 min" },
+      { id: "pecs", name: "Picture Exchange Communication System (PECS)", desc: "Introduction to PECS stages and how to implement them at home.", tag: "handout", duration: "40 min" },
+      { id: "aac", name: "Augmentative & Alternative Communication", desc: "Overview of AAC devices, apps, and strategies to support communication.", tag: "video", duration: "30 min" },
+      { id: "verbal-behavior", name: "Verbal Behavior: Tacts & Intraverbals", desc: "Teaching labeling, commenting, and conversational skills.", tag: "practice", duration: "25 min" },
+    ]
+  },
+  {
+    id: "behavior-support",
+    icon: "🛡",
+    color: "#E8F0FD",
+    iconColor: "#2D5AA0",
+    title: "Behavior Support Strategies",
+    subtitle: "Addressing challenging behavior proactively",
+    modules: [
+      { id: "function-behavior", name: "Understanding the Function of Behavior", desc: "The four functions (attention, escape, tangible, sensory) and how to identify them.", tag: "discussion", duration: "30 min" },
+      { id: "antecedent-strategies", name: "Antecedent Modifications", desc: "Setting up the environment to prevent challenging behavior before it starts.", tag: "handout", duration: "25 min" },
+      { id: "prevention-strategies", name: "Proactive Strategies & Visual Supports", desc: "First-then boards, visual schedules, timers, and transition warnings.", tag: "practice", duration: "35 min" },
+      { id: "safety-skills", name: "Crisis Prevention & Safety Planning", desc: "Recognizing escalation cycles and responding safely and calmly.", tag: "discussion", duration: "30 min" },
+      { id: "behavior-contracts", name: "Token Economies & Behavior Contracts", desc: "Creating motivating systems to build positive behavior at home.", tag: "roleplay", duration: "30 min" },
+    ]
+  },
+  {
+    id: "daily-living",
+    icon: "🏠",
+    color: "#F0E8FD",
+    iconColor: "#5A2DA0",
+    title: "Daily Living & Independence",
+    subtitle: "Building functional life skills",
+    modules: [
+      { id: "task-analysis", name: "Task Analysis for Self-Care Routines", desc: "Breaking down hygiene, dressing, and grooming into teachable steps.", tag: "handout", duration: "30 min" },
+      { id: "toileting", name: "Toilet Training Protocols", desc: "Readiness assessment and step-by-step toilet training approaches.", tag: "handout", duration: "40 min" },
+      { id: "mealtime", name: "Mealtime & Food Selectivity", desc: "Strategies for expanding food acceptance and improving mealtime routines.", tag: "discussion", duration: "30 min" },
+      { id: "sleep", name: "Sleep Hygiene & Bedtime Routines", desc: "Building consistent sleep routines to improve rest for child and family.", tag: "discussion", duration: "25 min" },
+      { id: "community-skills", name: "Community Outings & Social Preparation", desc: "Preparing your child for grocery stores, restaurants, and public spaces.", tag: "roleplay", duration: "30 min" },
+    ]
+  },
+  {
+    id: "social-skills",
+    icon: "🤝",
+    color: "#FDE8F3",
+    iconColor: "#A02D6A",
+    title: "Social Skills & Play",
+    subtitle: "Fostering connection and peer relationships",
+    modules: [
+      { id: "play-skills", name: "Teaching Play Skills", desc: "Independent play, parallel play, and cooperative play development.", tag: "practice", duration: "30 min" },
+      { id: "social-stories", name: "Social Stories & Video Modeling", desc: "Creating and using social stories to teach situational expectations.", tag: "video", duration: "25 min" },
+      { id: "peer-interaction", name: "Facilitating Peer Interactions", desc: "Setting up playdates and sibling interactions for success.", tag: "roleplay", duration: "30 min" },
+      { id: "emotion-recognition", name: "Emotion Recognition & Regulation", desc: "Teaching children to identify and express emotions appropriately.", tag: "practice", duration: "35 min" },
+      { id: "perspective-taking", name: "Perspective Taking Basics", desc: "Building theory of mind and empathy skills through structured activities.", tag: "practice", duration: "30 min" },
+    ]
+  },
+  {
+    id: "generalization",
+    icon: "🔄",
+    color: "#EBF3EB",
+    iconColor: "#3D5440",
+    title: "Generalization & Maintenance",
+    subtitle: "Ensuring skills stick across settings",
+    modules: [
+      { id: "generalization-strats", name: "Generalization Strategies", desc: "Teaching skills across people, places, and materials so they truly generalize.", tag: "discussion", duration: "25 min" },
+      { id: "data-collection", name: "Parent Data Collection at Home", desc: "Simple data tools parents can use to track progress and share with the team.", tag: "handout", duration: "25 min" },
+      { id: "natural-environment", name: "Natural Environment Teaching (NET)", desc: "Embedding learning opportunities into everyday routines and play.", tag: "roleplay", duration: "35 min" },
+      { id: "school-collaboration", name: "Collaborating with School Teams", desc: "Communicating goals, sharing strategies, and maintaining consistency.", tag: "discussion", duration: "25 min" },
+      { id: "transition-planning", name: "Transition Planning & Next Steps", desc: "Planning for service reductions, school transitions, and long-term goals.", tag: "discussion", duration: "30 min" },
+    ]
+  }
+];
+
+const TAG_LABELS = { discussion:"Discussion", roleplay:"Role-Play", practice:"Practice Activity", video:"Video", handout:"Handout" };
+const STORAGE_KEY = "bcba-training-progress";
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+}
+function saveProgress(p) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+}
+
+let progress = loadProgress();
+let notesData = {};
+try { notesData = JSON.parse(localStorage.getItem(STORAGE_KEY+"-notes")) || {}; } catch {}
+
+function renderAll() {
+  const container = document.getElementById("sections-container");
+  container.innerHTML = "";
+  CURRICULUM.forEach(sec => {
+    const el = document.createElement("div");
+    el.className = "section-card";
+    el.id = "sec-" + sec.id;
+    el.innerHTML = buildSection(sec);
+    container.appendChild(el);
+    el.querySelector(".section-header").addEventListener("click", () => {
+      el.classList.toggle("open");
+    });
+    sec.modules.forEach(mod => {
+      const row = el.querySelector("#mod-" + mod.id);
+      row.addEventListener("click", (e) => {
+        if(e.target.classList.contains("notes-toggle") || e.target.classList.contains("notes-area")) return;
+        toggleModule(mod.id, sec.id);
+      });
+      const notesToggle = row.querySelector(".notes-toggle");
+      const notesArea = row.querySelector(".notes-area");
+      notesToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        notesArea.style.display = notesArea.style.display === "block" ? "none" : "block";
+        if(notesArea.style.display === "block") notesArea.focus();
+      });
+      notesArea.addEventListener("input", () => {
+        notesData[mod.id] = notesArea.value;
+        localStorage.setItem(STORAGE_KEY+"-notes", JSON.stringify(notesData));
+      });
+      notesArea.addEventListener("click", e => e.stopPropagation());
+    });
+  });
+  updateStats();
+}
+
+function buildSection(sec) {
+  const done = sec.modules.filter(m => progress[m.id]).length;
+  const total = sec.modules.length;
+  const pct = Math.round(done/total*100);
+  const modulesHTML = sec.modules.map(m => buildModule(m)).join("");
+  return `
+    <div class="section-header">
+      <div class="section-icon" style="background:${sec.color};color:${sec.iconColor};font-size:1.4rem">${sec.icon}</div>
+      <div class="section-meta">
+        <div class="section-title">${sec.title}</div>
+        <div class="section-subtitle">${sec.subtitle}</div>
+      </div>
+      <div class="section-progress-wrap">
+        <div class="section-progress-bar"><div class="section-progress-fill" style="width:${pct}%"></div></div>
+        <span class="section-progress-text">${done}/${total}</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-list">${modulesHTML}</div>
+  `;
+}
+
+function buildModule(mod) {
+  const done = !!progress[mod.id];
+  const note = notesData[mod.id] || "";
+  return `
+    <div class="module-item${done?' done':''}" id="mod-${mod.id}">
+      <div class="module-checkbox"></div>
+      <div class="module-info">
+        <div class="module-name">${mod.name}</div>
+        <div class="module-desc">${mod.desc}</div>
+        <span class="module-tag tag-${mod.tag}">${TAG_LABELS[mod.tag]}</span>
+        <br>
+        <button class="notes-toggle">📝 Notes</button>
+        <textarea class="notes-area" placeholder="Add session notes here…" style="display:${note?'block':'none'}">${note}</textarea>
+      </div>
+      <div class="module-duration">⏱ ${mod.duration}</div>
+    </div>
+  `;
+}
+
+function toggleModule(modId, secId) {
+  progress[modId] = !progress[modId];
+  saveProgress(progress);
+  // re-render just this module row and section header
+  const sec = CURRICULUM.find(s => s.id === secId);
+  const mod = sec.modules.find(m => m.id === modId);
+  const row = document.getElementById("mod-"+modId);
+  const done = !!progress[modId];
+  row.className = "module-item" + (done?" done":"");
+  // update section header progress
+  const card = document.getElementById("sec-"+secId);
+  const doneCount = sec.modules.filter(m => progress[m.id]).length;
+  const total = sec.modules.length;
+  const pct = Math.round(doneCount/total*100);
+  card.querySelector(".section-progress-fill").style.width = pct+"%";
+  card.querySelector(".section-progress-text").textContent = doneCount+"/"+total;
+  updateStats();
+}
+
+function updateStats() {
+  const allMods = CURRICULUM.flatMap(s => s.modules);
+  const totalMods = allMods.length;
+  const doneMods = allMods.filter(m => progress[m.id]).length;
+  const pct = Math.round(doneMods/totalMods*100);
+  const doneSections = CURRICULUM.filter(s => s.modules.every(m => progress[m.id])).length;
+
+  document.getElementById("overall-fill").style.width = pct+"%";
+  document.getElementById("overall-pct").textContent = pct+"%";
+  document.getElementById("header-pct").textContent = pct+"%";
+  document.getElementById("stat-modules").textContent = doneMods;
+  document.getElementById("stat-total").textContent = totalMods;
+  document.getElementById("stat-sections").textContent = doneSections;
+
+  document.getElementById("completion-banner").style.display = doneMods === totalMods ? "block" : "none";
+}
+
+function resetAll() {
+  if(!confirm("Reset all progress? This cannot be undone.")) return;
+  progress = {};
+  saveProgress(progress);
+  renderAll();
+}
+function expandAll() {
+  document.querySelectorAll(".section-card").forEach(c => c.classList.add("open"));
+}
+function collapseAll() {
+  document.querySelectorAll(".section-card").forEach(c => c.classList.remove("open"));
+}
+
+renderAll();
+// auto-open first section
+document.querySelector(".section-card").classList.add("open");
+</script>
+</body>
+</html>
