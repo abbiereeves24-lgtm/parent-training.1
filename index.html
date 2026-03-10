@@ -584,7 +584,8 @@ function buildModule(mod) {
         <div class="module-desc">${mod.desc}</div>
         <span class="module-tag tag-${mod.tag}">${TAG_LABELS[mod.tag]}</span>
         <br>
-        <button class="notes-toggle">📝 Notes</button>
+        ${mod.lesson ? `<a href="${mod.lesson}" target="_blank" onclick="event.stopPropagation()" style="display:inline-block;margin-top:.4rem;margin-right:.5rem;padding:.35rem .9rem;background:var(--sage);color:white;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;">📊 View Lesson</a>` : ''}
+<button class="notes-toggle">📝 Notes</button>
         <textarea class="notes-area" placeholder="Add session notes here…" style="display:${note?'block':'none'}">${note}</textarea>
       </div>
       <div class="module-duration">⏱ ${mod.duration}</div>
